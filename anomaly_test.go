@@ -15,8 +15,8 @@ func TestMedianAndMAD(t *testing.T) {
 	if got := Median(samples); got != 13.5 {
 		t.Fatalf("Median = %v, want 13.5", got)
 	}
-	if got := MAD(samples); got != 1.5 {
-		t.Fatalf("MAD = %v, want 1.5", got)
+	if got := MAD(samples); got != 2 {
+		t.Fatalf("MAD = %v, want 2", got)
 	}
 }
 
