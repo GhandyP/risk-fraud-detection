@@ -18,6 +18,16 @@ func TestLoadTransactionsFixture(t *testing.T) {
 	}
 }
 
+func TestDecodeTransactionsAcceptsSingleObject(t *testing.T) {
+	txs, err := DecodeTransactions(strings.NewReader(`{"id":"t-9","features":[{"name":"tx_count_1h","value":2}]}`))
+	if err != nil {
+		t.Fatalf("decode single object: %v", err)
+	}
+	if len(txs) != 1 || txs[0].ID != "t-9" {
+		t.Fatalf("unexpected decode result: %+v", txs)
+	}
+}
+
 func TestDecodeTransactionsAcceptsArrayAndRejectsBrokenInput(t *testing.T) {
 	ok := `[{"id":"t-2","features":[{"name":"tx_count_1h","value":1}]},{"id":"t-1","features":[]}]`
 	txs, err := DecodeTransactions(strings.NewReader(ok))

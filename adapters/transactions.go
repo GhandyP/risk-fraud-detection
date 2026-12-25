@@ -77,13 +77,27 @@ func DecodeTransactions(r io.Reader) ([]TransactionRecord, error) {
 			return nil, fmt.Errorf("%w: %v", ErrInvalidInput, err)
 		}
 	} else {
-		var doc transactionDocument
-		decoder := json.NewDecoder(bytes.NewReader(trimmed))
-		decoder.DisallowUnknownFields()
-		if err := decoder.Decode(&doc); err != nil {
+		var probe map[string]json.RawMessage
+		if err := json.Unmarshal(trimmed, &probe); err != nil {
 			return nil, fmt.Errorf("%w: %v", ErrInvalidInput, err)
 		}
-		records = doc.Transactions
+		if _, isDocument := probe["transactions"]; isDocument {
+			var doc transactionDocument
+			decoder := json.NewDecoder(bytes.NewReader(trimmed))
+			decoder.DisallowUnknownFields()
+			if err := decoder.Decode(&doc); err != nil {
+				return nil, fmt.Errorf("%w: %v", ErrInvalidInput, err)
+			}
+			records = doc.Transactions
+		} else {
+			var single TransactionRecord
+			decoder := json.NewDecoder(bytes.NewReader(trimmed))
+			decoder.DisallowUnknownFields()
+			if err := decoder.Decode(&single); err != nil {
+				return nil, fmt.Errorf("%w: %v", ErrInvalidInput, err)
+			}
+			records = []TransactionRecord{single}
+		}
 	}
 	if err := validateRecords(records); err != nil {
 		return nil, err

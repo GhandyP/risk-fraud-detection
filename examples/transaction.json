@@ -1,0 +1,75 @@
+{
+  "id": "txn-0002",
+  "currency": "USD",
+  "at": "2026-01-14T03:17:00Z",
+  "features": [
+    {
+      "name": "amount_vs_avg_30d",
+      "value": 12.5
+    },
+    {
+      "name": "tx_count_1h",
+      "value": 7
+    },
+    {
+      "name": "tx_count_24h",
+      "value": 28
+    },
+    {
+      "name": "distinct_countries_24h",
+      "value": 4
+    },
+    {
+      "name": "distinct_devices_7d",
+      "value": 5
+    },
+    {
+      "name": "is_new_device",
+      "value": 1
+    },
+    {
+      "name": "is_foreign_country",
+      "value": 1
+    },
+    {
+      "name": "is_night",
+      "value": 1
+    },
+    {
+      "name": "avs_mismatch",
+      "value": 1
+    },
+    {
+      "name": "cvv_mismatch",
+      "value": 1
+    },
+    {
+      "name": "failed_auth_attempts_24h",
+      "value": 6
+    },
+    {
+      "name": "chargeback_count_180d",
+      "value": 1
+    },
+    {
+      "name": "ip_risk_score",
+      "value": 85
+    },
+    {
+      "name": "account_age_days",
+      "value": 3
+    },
+    {
+      "name": "card_age_days",
+      "value": 2
+    },
+    {
+      "name": "merchant_category_risk",
+      "value": 0.8
+    },
+    {
+      "name": "minutes_since_last_tx",
+      "value": 1
+    }
+  ]
+}
