@@ -1,0 +1,60 @@
+{
+  "transactions": [
+    {
+      "id": "band-low",
+      "features": [
+        {
+          "name": "avs_mismatch",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "band-medium",
+      "features": [
+        {
+          "name": "cvv_mismatch",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "band-high",
+      "features": [
+        {
+          "name": "cvv_mismatch",
+          "value": 1
+        },
+        {
+          "name": "avs_mismatch",
+          "value": 1
+        },
+        {
+          "name": "is_night",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "band-critical",
+      "features": [
+        {
+          "name": "cvv_mismatch",
+          "value": 1
+        },
+        {
+          "name": "avs_mismatch",
+          "value": 1
+        },
+        {
+          "name": "distinct_countries_24h",
+          "value": 3
+        },
+        {
+          "name": "is_new_device",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

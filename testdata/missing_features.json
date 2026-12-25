@@ -1,0 +1,15 @@
+{
+  "transactions": [
+    {
+      "id": "missing-0001",
+      "currency": "USD",
+      "at": "2026-01-16T12:00:00Z",
+      "features": [
+        {
+          "name": "amount_vs_avg_30d",
+          "value": 2.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "previous": {
+    "feature": "tx_count_1h",
+    "samples": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ]
+  },
+  "current": {
+    "feature": "tx_count_1h",
+    "samples": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27
+    ]
+  }
+}
