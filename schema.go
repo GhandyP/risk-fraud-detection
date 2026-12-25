@@ -18,6 +18,12 @@ const (
 	BandCritical Band = "critical"
 )
 
+// Contract versions stamped on every assessment.
+const (
+	ModelVersion  = "risk-model-1.0.0"
+	PolicyVersion = "risk-policy-1.0.0"
+)
+
 // Band thresholds on the 0-100 score scale. Boundaries are inclusive lower bounds.
 const (
 	BandMediumThreshold   = 25.0
