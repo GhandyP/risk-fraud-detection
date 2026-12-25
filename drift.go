@@ -1,7 +1,6 @@
 package main
 
 import (
-	"errors"
 	"fmt"
 	"math"
 )
@@ -85,6 +84,3 @@ func BaselineDrift(previous, current Baseline) ([]Warning, error) {
 	}
 	return warnings, nil
 }
-
-// Ensure the drift warnings carry a stable sentinel error when a caller needs one.
-var errDriftUnavailable = errors.New("baseline drift comparison unavailable")
