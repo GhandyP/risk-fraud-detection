@@ -1,0 +1,13 @@
+# Go build output
+/risk-fraud-detection
+/bin/
+*.test
+coverage.txt
+coverage.out
+
+# Local environment
+.env
+.env.*
+
+# Tooling caches
+.atl/
