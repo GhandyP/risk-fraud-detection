@@ -66,9 +66,11 @@ func CaseStatusForOutcome(outcome ReviewerOutcome) (CaseStatus, error) {
 	return "", fmt.Errorf("%w: unknown reviewer outcome %q", ErrReviewRequired, outcome)
 }
 
-// CaseID is the deterministic identifier of a case.
-func CaseID(transactionID string, action CaseAction) string {
-	return "case-" + transactionID + "-" + string(action)
+// CaseID is the deterministic identifier of one reviewed case: transaction,
+// action and reviewer outcome, so a rejected attempt and a later approval stay
+// distinct immutable records.
+func CaseID(transactionID string, action CaseAction, outcome ReviewerOutcome) string {
+	return "case-" + transactionID + "-" + string(action) + "-" + string(outcome)
 }
 
 // OpenCase creates a case from an existing assessment and an explicit human
@@ -96,7 +98,7 @@ func OpenCase(store adapters.CaseStore, audit *AuditLog, assessment RiskAssessme
 		return Case{}, err
 	}
 	created := Case{
-		ID:            CaseID(assessment.TransactionID, action),
+		ID:            CaseID(assessment.TransactionID, action, decision.Outcome),
 		TransactionID: assessment.TransactionID,
 		Action:        action,
 		Status:        status,

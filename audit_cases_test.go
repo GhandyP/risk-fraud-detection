@@ -105,7 +105,7 @@ func TestOpenCaseRequiresRecordedApproval(t *testing.T) {
 	if err != nil {
 		t.Fatalf("approve decision: %v", err)
 	}
-	if approved.Status != CaseAuthorized || approved.ID != "case-txn-0002-block" {
+	if approved.Status != CaseAuthorized || approved.ID != "case-txn-0002-block-approve" {
 		t.Fatalf("unexpected authorized case: %+v", approved)
 	}
 	if err := ExecuteCaseAction(approved, log); err != nil {
