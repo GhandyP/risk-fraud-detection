@@ -1,0 +1,411 @@
+{
+  "assessment": {
+    "transactionId": "txn-0002",
+    "score": 100,
+    "band": "critical",
+    "signals": [
+      {
+        "id": "rule.amount_ratio_10x",
+        "code": "amount_far_above_baseline",
+        "feature": "amount_vs_avg_30d",
+        "value": 12.5,
+        "weight": 35,
+        "contribution": 35,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "amount is at least 10x the 30-day average amount (observed amount_vs_avg_30d = 12.5)"
+      },
+      {
+        "id": "rule.cvv_mismatch",
+        "code": "cvv_mismatch",
+        "feature": "cvv_mismatch",
+        "value": 1,
+        "weight": 25,
+        "contribution": 25,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the card verification code check failed (observed cvv_mismatch = 1)"
+      },
+      {
+        "id": "rule.amount_ratio_3x",
+        "code": "amount_above_baseline",
+        "feature": "amount_vs_avg_30d",
+        "value": 12.5,
+        "weight": 20,
+        "contribution": 20,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "amount is at least 3x the 30-day average amount (observed amount_vs_avg_30d = 12.5)"
+      },
+      {
+        "id": "rule.avs_mismatch",
+        "code": "address_mismatch",
+        "feature": "avs_mismatch",
+        "value": 1,
+        "weight": 20,
+        "contribution": 20,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the address verification check failed (observed avs_mismatch = 1)"
+      },
+      {
+        "id": "rule.chargeback_history",
+        "code": "prior_chargeback",
+        "feature": "chargeback_count_180d",
+        "value": 1,
+        "weight": 20,
+        "contribution": 20,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "at least one chargeback recorded in the last 180 days (observed chargeback_count_180d = 1)"
+      },
+      {
+        "id": "rule.geo_spread_3",
+        "code": "geo_spread",
+        "feature": "distinct_countries_24h",
+        "value": 4,
+        "weight": 20,
+        "contribution": 20,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "transactions from at least 3 distinct countries in 24 hours (observed distinct_countries_24h = 4)"
+      },
+      {
+        "id": "rule.device_spread_4",
+        "code": "device_spread",
+        "feature": "distinct_devices_7d",
+        "value": 5,
+        "weight": 15,
+        "contribution": 15,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "account seen on at least 4 distinct devices in 7 days (observed distinct_devices_7d = 5)"
+      },
+      {
+        "id": "rule.failed_auth_5",
+        "code": "failed_auth_burst",
+        "feature": "failed_auth_attempts_24h",
+        "value": 6,
+        "weight": 15,
+        "contribution": 15,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "at least 5 failed authentication attempts in 24 hours (observed failed_auth_attempts_24h = 6)"
+      },
+      {
+        "id": "rule.ip_risk_70",
+        "code": "risky_ip",
+        "feature": "ip_risk_score",
+        "value": 85,
+        "weight": 15,
+        "contribution": 15,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "originating IP risk score is at least 70 (observed ip_risk_score = 85)"
+      },
+      {
+        "id": "rule.velocity_1h_5",
+        "code": "velocity_spike_1h",
+        "feature": "tx_count_1h",
+        "value": 7,
+        "weight": 15,
+        "contribution": 15,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "at least 5 transactions on the account in the last hour (observed tx_count_1h = 7)"
+      },
+      {
+        "id": "rule.velocity_24h_20",
+        "code": "velocity_spike_24h",
+        "feature": "tx_count_24h",
+        "value": 28,
+        "weight": 15,
+        "contribution": 15,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "at least 20 transactions on the account in the last 24 hours (observed tx_count_24h = 28)"
+      },
+      {
+        "id": "rule.account_age_7",
+        "code": "new_account",
+        "feature": "account_age_days",
+        "value": 3,
+        "weight": 10,
+        "contribution": 10,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the account is at most 7 days old (observed account_age_days = 3)"
+      },
+      {
+        "id": "rule.card_age_3",
+        "code": "new_card",
+        "feature": "card_age_days",
+        "value": 2,
+        "weight": 10,
+        "contribution": 10,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the payment instrument is at most 3 days old (observed card_age_days = 2)"
+      },
+      {
+        "id": "rule.foreign_country",
+        "code": "foreign_country",
+        "feature": "is_foreign_country",
+        "value": 1,
+        "weight": 10,
+        "contribution": 10,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the transaction country differs from the account country (observed is_foreign_country = 1)"
+      },
+      {
+        "id": "rule.merchant_category_high",
+        "code": "risky_merchant_category",
+        "feature": "merchant_category_risk",
+        "value": 0.8,
+        "weight": 10,
+        "contribution": 10,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the merchant category risk ratio is at least 0.7 (observed merchant_category_risk = 0.8)"
+      },
+      {
+        "id": "rule.new_device",
+        "code": "new_device",
+        "feature": "is_new_device",
+        "value": 1,
+        "weight": 10,
+        "contribution": 10,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the device was first seen on this account today (observed is_new_device = 1)"
+      },
+      {
+        "id": "rule.rapid_repeat",
+        "code": "rapid_repeat",
+        "feature": "minutes_since_last_tx",
+        "value": 1,
+        "weight": 10,
+        "contribution": 10,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the previous transaction on the account was at most 2 minutes earlier (observed minutes_since_last_tx = 1)"
+      },
+      {
+        "id": "rule.night_transaction",
+        "code": "night_transaction",
+        "feature": "is_night",
+        "value": 1,
+        "weight": 5,
+        "contribution": 5,
+        "direction": "increases_risk",
+        "method": "rule",
+        "explanation": "the transaction happened between 00:00 and 05:59 account time (observed is_night = 1)"
+      }
+    ],
+    "nextChecks": [
+      {
+        "code": "verify_amount_with_cardholder",
+        "summary": "Confirm the transaction amount matches the cardholder intent.",
+        "signalId": "rule.amount_ratio_10x",
+        "feature": "amount_vs_avg_30d"
+      },
+      {
+        "code": "verify_billing_details",
+        "summary": "Re-check the billing address and cardholder details.",
+        "signalId": "rule.cvv_mismatch",
+        "feature": "cvv_mismatch"
+      },
+      {
+        "code": "verify_amount_with_cardholder",
+        "summary": "Confirm the transaction amount matches the cardholder intent.",
+        "signalId": "rule.amount_ratio_3x",
+        "feature": "amount_vs_avg_30d"
+      },
+      {
+        "code": "verify_billing_details",
+        "summary": "Re-check the billing address and cardholder details.",
+        "signalId": "rule.avs_mismatch",
+        "feature": "avs_mismatch"
+      },
+      {
+        "code": "review_dispute_history",
+        "summary": "Review the dispute history of the account and instrument.",
+        "signalId": "rule.chargeback_history",
+        "feature": "chargeback_count_180d"
+      },
+      {
+        "code": "verify_geolocation",
+        "summary": "Verify the countries and IP addresses tied to the recent sessions.",
+        "signalId": "rule.geo_spread_3",
+        "feature": "distinct_countries_24h"
+      },
+      {
+        "code": "verify_devices",
+        "summary": "Confirm the devices registered on the account in the last 7 days.",
+        "signalId": "rule.device_spread_4",
+        "feature": "distinct_devices_7d"
+      },
+      {
+        "code": "review_authentication_log",
+        "summary": "Review the authentication attempts and lockout state of the account.",
+        "signalId": "rule.failed_auth_5",
+        "feature": "failed_auth_attempts_24h"
+      },
+      {
+        "code": "verify_geolocation",
+        "summary": "Verify the countries and IP addresses tied to the recent sessions.",
+        "signalId": "rule.ip_risk_70",
+        "feature": "ip_risk_score"
+      },
+      {
+        "code": "review_recent_transactions",
+        "summary": "List the transactions from the last hour and confirm the cardholder initiated them.",
+        "signalId": "rule.velocity_1h_5",
+        "feature": "tx_count_1h"
+      },
+      {
+        "code": "review_recent_transactions",
+        "summary": "List the transactions from the last hour and confirm the cardholder initiated them.",
+        "signalId": "rule.velocity_24h_20",
+        "feature": "tx_count_24h"
+      },
+      {
+        "code": "confirm_account_ownership",
+        "summary": "Confirm account ownership with an independent contact channel.",
+        "signalId": "rule.account_age_7",
+        "feature": "account_age_days"
+      },
+      {
+        "code": "verify_instrument",
+        "summary": "Verify the payment instrument with the issuing bank or cardholder.",
+        "signalId": "rule.card_age_3",
+        "feature": "card_age_days"
+      },
+      {
+        "code": "verify_geolocation",
+        "summary": "Verify the countries and IP addresses tied to the recent sessions.",
+        "signalId": "rule.foreign_country",
+        "feature": "is_foreign_country"
+      },
+      {
+        "code": "verify_merchant",
+        "summary": "Verify the merchant and its category reputation.",
+        "signalId": "rule.merchant_category_high",
+        "feature": "merchant_category_risk"
+      },
+      {
+        "code": "verify_devices",
+        "summary": "Confirm the devices registered on the account in the last 7 days.",
+        "signalId": "rule.new_device",
+        "feature": "is_new_device"
+      },
+      {
+        "code": "review_recent_transactions",
+        "summary": "List the transactions from the last hour and confirm the cardholder initiated them.",
+        "signalId": "rule.rapid_repeat",
+        "feature": "minutes_since_last_tx"
+      },
+      {
+        "code": "confirm_with_cardholder",
+        "summary": "Contact the cardholder to confirm the transaction and its time.",
+        "signalId": "rule.night_transaction",
+        "feature": "is_night"
+      },
+      {
+        "code": "escalate_to_reviewer",
+        "summary": "Route this assessment to a human reviewer before any case action."
+      },
+      {
+        "code": "hold_until_review",
+        "summary": "Hold this transaction until a human reviewer records an outcome."
+      }
+    ],
+    "missingFeatures": [],
+    "warnings": [],
+    "modelVersion": "risk-model-1.0.0",
+    "policyVersion": "risk-policy-1.0.0"
+  },
+  "narrative": {
+    "summary": "Transaction txn-0002 is in band critical.",
+    "signals": [
+      {
+        "signalId": "rule.amount_ratio_10x",
+        "explanation": "Feature amount_vs_avg_30d fired amount_far_above_baseline."
+      },
+      {
+        "signalId": "rule.cvv_mismatch",
+        "explanation": "Feature cvv_mismatch fired cvv_mismatch."
+      },
+      {
+        "signalId": "rule.amount_ratio_3x",
+        "explanation": "Feature amount_vs_avg_30d fired amount_above_baseline."
+      },
+      {
+        "signalId": "rule.avs_mismatch",
+        "explanation": "Feature avs_mismatch fired address_mismatch."
+      },
+      {
+        "signalId": "rule.chargeback_history",
+        "explanation": "Feature chargeback_count_180d fired prior_chargeback."
+      },
+      {
+        "signalId": "rule.geo_spread_3",
+        "explanation": "Feature distinct_countries_24h fired geo_spread."
+      },
+      {
+        "signalId": "rule.device_spread_4",
+        "explanation": "Feature distinct_devices_7d fired device_spread."
+      },
+      {
+        "signalId": "rule.failed_auth_5",
+        "explanation": "Feature failed_auth_attempts_24h fired failed_auth_burst."
+      },
+      {
+        "signalId": "rule.ip_risk_70",
+        "explanation": "Feature ip_risk_score fired risky_ip."
+      },
+      {
+        "signalId": "rule.velocity_1h_5",
+        "explanation": "Feature tx_count_1h fired velocity_spike_1h."
+      },
+      {
+        "signalId": "rule.velocity_24h_20",
+        "explanation": "Feature tx_count_24h fired velocity_spike_24h."
+      },
+      {
+        "signalId": "rule.account_age_7",
+        "explanation": "Feature account_age_days fired new_account."
+      },
+      {
+        "signalId": "rule.card_age_3",
+        "explanation": "Feature card_age_days fired new_card."
+      },
+      {
+        "signalId": "rule.foreign_country",
+        "explanation": "Feature is_foreign_country fired foreign_country."
+      },
+      {
+        "signalId": "rule.merchant_category_high",
+        "explanation": "Feature merchant_category_risk fired risky_merchant_category."
+      },
+      {
+        "signalId": "rule.new_device",
+        "explanation": "Feature is_new_device fired new_device."
+      },
+      {
+        "signalId": "rule.rapid_repeat",
+        "explanation": "Feature minutes_since_last_tx fired rapid_repeat."
+      },
+      {
+        "signalId": "rule.night_transaction",
+        "explanation": "Feature is_night fired night_transaction."
+      }
+    ],
+    "uncertainty": "No baseline was supplied, so no statistical anomaly was evaluated.",
+    "proposedChecks": [
+      "Call the cardholder on a verified number."
+    ]
+  },
+  "reviewRequired": true
+}
